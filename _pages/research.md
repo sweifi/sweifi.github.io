@@ -24,7 +24,7 @@ We examine whether the adoption of automation technologies influences environmen
 </details>
 
 **Conference Presentations:**
-- SFA Annual Meeting, 2026 (Scheduled)
+- SFA Annual Meeting, 2026  
 - MRS International Risk Conference, 2026
 - American Accounting Association (AAA) Annual Meeting, 2026
 - CICF – China International Conference in Finance, Hong Kong, 2026
