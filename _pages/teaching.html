@@ -228,7 +228,7 @@ table.t td.num,table.t th.num{text-align:right;font-family:var(--f-mono);font-va
 .deckbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 22px}
 .deckbar .count{font:500 12px var(--f-mono);color:var(--ink-3);margin-left:auto}
 .decks{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
-.deck{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--rule);border-radius:4px;overflow:hidden;text-align:left;padding:0;cursor:pointer;font:inherit;color:inherit;transition:border-color .15s,transform .15s,box-shadow .15s}
+.deck{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--rule);border-radius:4px;overflow:hidden;text-align:left;padding:0;cursor:pointer;font:inherit;color:inherit;transition:border-color .15s,transform .15s,box-shadow .15s}
 .deck:hover{border-color:var(--ink-2);transform:translateY(-3px);box-shadow:0 18px 32px -24px rgba(0,0,0,.5)}
 .deck .shot{position:relative;aspect-ratio:16/9;background:var(--paper-2);border-bottom:1px solid var(--rule);overflow:hidden}
 .deck .shot img{width:100%;height:100%;object-fit:cover;display:block}
@@ -240,18 +240,6 @@ table.t td.num,table.t th.num{text-align:right;font-family:var(--f-mono);font-va
 .deck[hidden]{display:none!important}
 .deck .open{font:500 11.5px var(--f-mono);color:var(--ink-2);display:flex;gap:10px;align-items:center;padding-top:4px}
 .deck:hover .open{color:var(--red)}
-/* reader */
-.reader{position:fixed;inset:0;z-index:200;background:color-mix(in srgb,var(--ink) 92%,transparent);display:flex;flex-direction:column;padding:0}
-.reader[hidden]{display:none!important}
-.reader .bar{display:flex;align-items:center;gap:14px;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top,0px));background:var(--ink);color:var(--paper);flex-wrap:wrap}
-.reader .bar .t{font:700 15px/1.3 var(--f-disp);color:var(--paper);margin-right:auto;min-width:0}
-.reader .bar .t small{display:block;font:400 11.5px var(--f-mono);color:color-mix(in srgb,var(--paper) 62%,transparent);letter-spacing:.06em}
-.reader .bar a,.reader .bar button{font:500 12px var(--f-mono);border:1px solid color-mix(in srgb,var(--paper) 36%,transparent);background:transparent;color:var(--paper);padding:7px 12px;border-radius:3px;cursor:pointer;text-decoration:none;white-space:nowrap}
-.reader .bar a:hover,.reader .bar button:hover{background:color-mix(in srgb,var(--paper) 16%,transparent)}
-.reader .stage{flex:1;min-height:0;background:var(--paper-2);position:relative}
-.reader iframe{width:100%;height:100%;border:0;display:block;background:var(--paper-2)}
-.reader .fallback{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--ink-2);font-size:15px;line-height:1.6}
-@media (max-width:640px){.reader .bar .t small{display:none}}
 .side .kv.slide-kv a{display:inline-flex;align-items:center;gap:6px;font:500 12.5px var(--f-body);color:var(--red);text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:2px}
 .side .kv.slide-kv a:hover{border-color:var(--red)}
 /* alternatives + esg bits */
@@ -380,7 +368,7 @@ footer.site b{display:block;font:500 11px var(--f-mono);letter-spacing:.12em;tex
       <div class="eyebrow"><b>FIN 352</b> &nbsp;·&nbsp; California State University, Northridge</div>
       <h1>Investment <em>Management</em></h1>
       <p class="dek">How assets are priced, how risk gets paid, and how to think clearly when real money and real people are involved.</p>
-      <p><a class="cta" href="#slides">Lecture slides <small>14 topics &middot; </small> &rarr;</a></p>
+      <p><a class="cta" href="#slides">Lecture Material <small>14 topics</small> &rarr;</a></p>
       <p class="meta">An undergraduate course by <a href="https://sweifi.github.io/">Siqi Wei, Ph.D.</a><br>Department of Finance, Financial Planning, and Insurance<br>David Nazarian College of Business and Economics</p>
     </div>
     <div class="frontier-card">
@@ -1724,17 +1712,6 @@ footer.site b{display:block;font:500 11px var(--f-mono);letter-spacing:.12em;tex
   </div>
 </section>
 </main>
-<div class="reader" id="reader" hidden role="dialog" aria-modal="true" aria-labelledby="readerTitle">
-  <div class="bar">
-    <span class="t" id="readerTitle"><span id="readerName">Slides</span><small id="readerSub"></small></span>
-    <a id="readerTab" href="#" target="_blank" rel="noopener">Open in a new tab</a>
-    <a id="readerDownload" href="#">Download PDF</a>
-    <button type="button" id="readerClose">Close &times;</button>
-  </div>
-  <div class="stage">
-    <div class="fallback">If the slides do not appear here, open the PDF in a new tab.</div>
-    <iframe id="readerFrame" title="Lecture slides"></iframe>
-  </div>
 </div>
 
 <footer class="site">
@@ -3497,10 +3474,9 @@ function redrawCanvases(){ allGuilloche(); if (hero) hero.draw(); }
   if (!grid) return;
 
   DECKS.forEach(d => {
-    const b = H("button", {type: "button", class: "deck", "data-part": d.part, "aria-label": "Open " + d.title}, grid,
+    H("a", {class: "deck", href: url(d), target: "_blank", rel: "noopener", "data-part": d.part, "aria-label": "Open the slides for " + d.title + " in a new tab"}, grid,
       `<div class="shot">${TH[d.slug] ? `<img src="${TH[d.slug]}" alt="Title slide of ${d.title.replace(/"/g, "")}" loading="lazy">` : ""}<span class="pp">${d.pp} slides</span></div>
-       <div class="meta"><span class="no">${d.no}</span><h5>${d.title}</h5><span class="part-tag">Part ${d.part} · ${PARTS[d.part]}</span><span class="open">Read &rarr;</span></div>`);
-    b.addEventListener("click", () => open(d));
+       <div class="meta"><span class="no">${d.no}</span><h5>${d.title}</h5><span class="part-tag">Part ${d.part} · ${PARTS[d.part]}</span><span class="open">Open the PDF &rarr;</span></div>`);
   });
 
   let cur = "all";
@@ -3512,31 +3488,13 @@ function redrawCanvases(){ allGuilloche(); if (hero) hero.draw(); }
   H("span", {class: "count", id: "deckCount"}, filt, "");
   apply();
 
-  /* reader */
-  const rd = $("#reader"), frame = $("#readerFrame"), ttl = $("#readerName"), sub = $("#readerSub"),
-        dl = $("#readerDownload"), tab = $("#readerTab"), closeBtn = $("#readerClose");
-  let lastFocus = null;
-  function open(d){
-    lastFocus = document.activeElement;
-    ttl.textContent = d.title; sub.textContent = d.no + " · " + d.pp + " slides · PDF";
-    dl.href = url(d); dl.setAttribute("download", d.slug + ".pdf"); tab.href = url(d);
-    frame.src = url(d) + "#view=FitH";
-    rd.hidden = false; document.documentElement.style.overflow = "hidden";
-    closeBtn.focus();
-  }
-  function close(){ rd.hidden = true; frame.removeAttribute("src"); document.documentElement.style.overflow = "";
-    if (lastFocus && lastFocus.focus) lastFocus.focus(); }
-  closeBtn.addEventListener("click", close);
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && !rd.hidden) close(); });
-
   /* margin links inside each chapter */
   const bySec = {}; DECKS.forEach(d => { if (!bySec[d.sec]) bySec[d.sec] = d; });
   bySec.ch16 = DECKS.find(d => d.slug === "fin352-ch14-16-fixed-income");
   bySec.ch8 = DECKS.find(d => d.slug === "fin352-ch07-09-capm");
   Object.entries(bySec).forEach(([sec, d]) => {
     const side = document.querySelector("#" + sec + " aside.side"); if (!side || !d) return;
-    const kv = H("div", {class: "kv slide-kv"}, side, `<b>Slides</b><a href="${url(d)}">${d.no} &middot; ${d.pp} slides &nbsp;&rarr;</a>`);
-    kv.querySelector("a").addEventListener("click", e => { e.preventDefault(); open(d); });
+    H("div", {class: "kv slide-kv"}, side, `<b>Slides</b><a href="${url(d)}" target="_blank" rel="noopener">${d.no} &middot; ${d.pp} slides &nbsp;&rarr;</a>`);
   });
 })();
 
