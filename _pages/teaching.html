@@ -3450,26 +3450,27 @@ function redrawCanvases(){ allGuilloche(); if (hero) hero.draw(); }
 (function(){
   const TH = window.FIN352_THUMBS || {};
   const DECKS = [
-    {slug: "fin352-ch01-investment-environment", no: "Chapter 1", title: "The Investment Environment", pp: 88, part: "I", sec: "ch1"},
-    {slug: "fin352-ch02-asset-classes", no: "Chapter 2", title: "Asset Classes and Financial Instruments", pp: 59, part: "I", sec: "ch2"},
-    {slug: "fin352-ch03-04-trading-and-funds", no: "Chapters 3–4", title: "How Securities Are Traded, and Mutual Funds", pp: 82, part: "I", sec: "ch3"},
-    {slug: "fin352-ch17-macro-industry", no: "Chapter 17", title: "Macroeconomic and Industry Analysis", pp: 67, part: "II", sec: "ch17"},
-    {slug: "fin352-ch18-equity-valuation", no: "Chapter 18", title: "Equity Valuation Models", pp: 97, part: "II", sec: "ch18"},
-    {slug: "fin352-ch19-financial-statements", no: "Chapter 19", title: "Financial Statement Analysis", pp: 94, part: "II", sec: "ch19"},
-    {slug: "fin352-ch14-16-fixed-income", no: "Chapters 14 & 16", title: "Fixed Income Securities and Asset–Liability Management", pp: 90, part: "III", sec: "ch14"},
-    {slug: "fin352-ch20-options", no: "Chapter 20", title: "Options Markets and Contingent Claims", pp: 108, part: "IV", sec: "ch20"},
-    {slug: "fin352-ch05-06-risk-and-return", no: "Chapters 5–6", title: "Risk, Return and Capital Allocation", pp: 56, part: "V", sec: "ch5"},
-    {slug: "fin352-ch07-09-capm", no: "Chapters 7–9", title: "Diversification, Index Models and the CAPM", pp: 54, part: "V", sec: "ch7"},
-    {slug: "fin352-ch26-alternative-investments", no: "Chapter 26", title: "Alternative Investments", pp: 79, part: "V", sec: "ch26"},
-    {slug: "fin352-topic-institutional-investors", no: "Special topic", title: "The Role of Institutional Investors", pp: 79, part: "VI", sec: "inst"},
-    {slug: "fin352-topic-behavioral-finance", no: "Special topic", title: "Behavioral Finance", pp: 79, part: "VI", sec: "behav"},
-    {slug: "fin352-topic-esg-climate-risk", no: "Special topic", title: "ESG, Sustainability and Biodiversity Risk", pp: 72, part: "VI", sec: "esg"}
+    {slug: "fin352-ch01-investment-environment", file: "FIN352 Ch01 - The Investment Environment.pdf", no: "Chapter 1", title: "The Investment Environment", pp: 88, part: "I", sec: "ch1"},
+    {slug: "fin352-ch02-asset-classes", file: "FIN352 Ch02 - Asset Classes and Financial Instruments.pdf", no: "Chapter 2", title: "Asset Classes and Financial Instruments", pp: 59, part: "I", sec: "ch2"},
+    {slug: "fin352-ch03-04-trading-and-funds", file: "FIN352 Ch03-04 - How Securities Are Traded and Mutual Funds.pdf", no: "Chapters 3–4", title: "How Securities Are Traded, and Mutual Funds", pp: 82, part: "I", sec: "ch3"},
+    {slug: "fin352-ch17-macro-industry", file: "FIN352 Ch17 - Macroeconomic and Industry Analysis.pdf", no: "Chapter 17", title: "Macroeconomic and Industry Analysis", pp: 67, part: "II", sec: "ch17"},
+    {slug: "fin352-ch18-equity-valuation", file: "FIN352 Ch18 - Equity Valuation Models.pdf", no: "Chapter 18", title: "Equity Valuation Models", pp: 97, part: "II", sec: "ch18"},
+    {slug: "fin352-ch19-financial-statements", file: "FIN352 Ch19 - Financial Statement Analysis.pdf", no: "Chapter 19", title: "Financial Statement Analysis", pp: 94, part: "II", sec: "ch19"},
+    {slug: "fin352-ch14-16-fixed-income", file: "FIN352 Ch14 and 16 - Fixed Income Securities and Asset-Liability Management.pdf", no: "Chapters 14 & 16", title: "Fixed Income Securities and Asset–Liability Management", pp: 90, part: "III", sec: "ch14"},
+    {slug: "fin352-ch20-options", file: "FIN352 Ch20 - Options Markets and Contingent Claims.pdf", no: "Chapter 20", title: "Options Markets and Contingent Claims", pp: 108, part: "IV", sec: "ch20"},
+    {slug: "fin352-ch05-06-risk-and-return", file: "FIN352 Ch05-06 - Risk Return and Capital Allocation.pdf", no: "Chapters 5–6", title: "Risk, Return and Capital Allocation", pp: 56, part: "V", sec: "ch5"},
+    {slug: "fin352-ch07-09-capm", file: "FIN352 Ch07-09 - Diversification Index Models and the CAPM.pdf", no: "Chapters 7–9", title: "Diversification, Index Models and the CAPM", pp: 54, part: "V", sec: "ch7"},
+    {slug: "fin352-ch26-alternative-investments", file: "FIN352 Ch26 - Alternative Investments.pdf", no: "Chapter 26", title: "Alternative Investments", pp: 79, part: "V", sec: "ch26"},
+    {slug: "fin352-topic-institutional-investors", file: "FIN352 Topic - The Role of Institutional Investors.pdf", no: "Special topic", title: "The Role of Institutional Investors", pp: 79, part: "VI", sec: "inst"},
+    {slug: "fin352-topic-behavioral-finance", file: "FIN352 Topic - Behavioral Finance.pdf", no: "Special topic", title: "Behavioral Finance", pp: 79, part: "VI", sec: "behav"},
+    {slug: "fin352-topic-esg-climate-risk", file: "FIN352 Topic - ESG, Sustainable Finance, and the Pricing of Climate and Biodiversity Risk.pdf", no: "Special topic", title: "ESG, Sustainability and Biodiversity Risk", pp: 72, part: "VI", sec: "esg"}
   ];
   const PARTS = {I: "Markets and mechanics", II: "Security analysis", III: "Fixed income", IV: "Contingent claims", V: "Risk, return and the CAPM", VI: "Institutions and behavior"};
-  /* On the live site the PDFs sit at /slides/ in the repository root; everywhere
-     else (a local copy, a preview) they sit in a slides folder beside this page. */
-  const DIR = location.hostname.endsWith("github.io") ? "/slides/" : "slides/";
-  const url = d => DIR + d.slug + ".pdf";
+  /* On the live site the PDFs sit in the repository root; everywhere else
+     (a local copy, a preview) they sit in a slides folder beside this page.
+     Change DIR if you move them, for example to "/slides/". */
+  const DIR = location.hostname.endsWith("github.io") ? "/" : "slides/";
+  const url = d => DIR + encodeURI(d.file);
   const grid = $("#deckGrid"), filt = $("#deckFilter");
   if (!grid) return;
 
